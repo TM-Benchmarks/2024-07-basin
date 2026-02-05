@@ -14,6 +14,9 @@ import {IAquifer} from "src/interfaces/IAquifer.sol";
  * @notice WellUpgradeable is an upgradeable version of the Well contract.
  */
 contract WellUpgradeable is Well, UUPSUpgradeable, OwnableUpgradeable {
+    constructor() {
+        _disableInitializers();
+    }
     address private immutable ___self = address(this);
 
     /**

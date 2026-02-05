@@ -1,0 +1,10 @@
+--- audit/src/functions/Stable2.sol
++++ audit/src/functions/Stable2.sol
+@@ -99,6 +99,7 @@
+             if (lpTokenSupply > prevReserves) {
+                 if (lpTokenSupply - prevReserves <= 1) return lpTokenSupply;
+             } else {
+                 if (prevReserves - lpTokenSupply <= 1) return lpTokenSupply;
+             }
+         }
++        revert("did not converge");

@@ -6,7 +6,9 @@ import {IBeanstalkWellFunction, IMultiFlowPumpWellFunction} from "src/interfaces
 import {ILookupTable} from "src/interfaces/ILookupTable.sol";
 import {ProportionalLPToken2} from "src/functions/ProportionalLPToken2.sol";
 import {IERC20} from "forge-std/interfaces/IERC20.sol";
+import {ABDKMathQuad} from "src/libraries/ABDKMathQuad.sol";
 
+import {ABDKMathQuad} from "src/libraries/ABDKMathQuad.sol";
 /**
  * @author brean, deadmanwalking
  * @title Gas efficient StableSwap pricing function for Wells with 2 tokens.
@@ -100,6 +102,7 @@ contract Stable2 is ProportionalLPToken2, IBeanstalkWellFunction {
                 if (prevReserves - lpTokenSupply <= 1) return lpTokenSupply;
             }
         }
+        revert("did not converge");
     }
 
     /**
